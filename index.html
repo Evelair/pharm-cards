@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="药理抽卡">
+  <title>药理抽卡</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">药</span>
+        <div>
+          <h1>药理抽卡</h1>
+          <p id="subtitle">先回忆，再翻面</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="select-wrap" title="只从已开放的专题里抽">
+          <span class="sr-only">专题</span>
+          <select id="topic-select"></select>
+        </label>
+        <button id="check-update" class="icon-btn" type="button" title="检查有没有新题库">更新</button>
+        <label class="icon-btn" title="导入或更新题库 data.json">
+          <span>导入</span>
+          <input id="import-input" type="file" accept=".json,application/json" hidden>
+        </label>
+      </div>
+    </header>
+
+    <main id="main" class="main">
+      <section id="empty" class="empty hidden">
+        <div class="empty-mark">✦</div>
+        <h2>还没有题库</h2>
+        <p>先在电脑上打开录入器，录入并构建，然后导出 <code>data.json</code> 导入这里。</p>
+        <label class="primary-btn">
+          选择 data.json
+          <input id="empty-import" type="file" accept=".json,application/json" hidden>
+        </label>
+      </section>
+
+      <section id="cards" class="cards hidden">
+        <article id="card-a" class="card card-a">
+          <div class="card-head">
+            <span class="card-label">A · 题目</span>
+            <span id="a-kind" class="pill">药</span>
+          </div>
+          <div class="card-body">
+            <h2 id="a-name" class="card-name">—</h2>
+            <p id="a-topic" class="card-sub"></p>
+            <p id="a-aliases" class="card-aliases"></p>
+          </div>
+          <div class="card-foot">
+            <button id="redraw-a" class="ghost-btn" type="button">重抽 A</button>
+          </div>
+        </article>
+
+        <article id="card-b" class="card card-b">
+          <div class="card-head">
+            <span class="card-label">B · 抽一个角度</span>
+            <span class="pill pill-amber">方向</span>
+          </div>
+          <div class="card-body">
+            <h2 id="b-name" class="card-name">—</h2>
+            <p class="card-sub">先在心里回答，再翻 C</p>
+          </div>
+          <div class="card-foot">
+            <button id="redraw-b" class="ghost-btn" type="button">重抽 B</button>
+          </div>
+        </article>
+
+        <article id="card-c" class="card card-c">
+          <div class="card-head">
+            <span class="card-label">C · 答案</span>
+            <span id="c-status" class="pill pill-green">隐藏</span>
+          </div>
+          <div id="c-hidden" class="c-hidden">
+            <button id="reveal" class="reveal-btn" type="button">
+              <span class="reveal-icon">◉</span>
+              点击显示答案
+              <small>先自己说一遍，再翻面</small>
+            </button>
+          </div>
+          <div id="c-content" class="c-content hidden"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <div id="status" class="status">准备中…</div>
+      <button id="draw" class="primary-btn draw-btn" type="button">随机抽一组</button>
+    </footer>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
